@@ -1,0 +1,431 @@
+:root {
+    --primary: #0F52BA;
+    /* Sapphire Blue */
+    --primary-light: #4A90E2;
+    --primary-dark: #0A3A82;
+    --secondary: #FFFFFF;
+    --accent: #25D366;
+    /* WhatsApp Green */
+    --background: #F4F7F6;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --border: #E0E0E0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 40vh;
+    min-height: 300px;
+    background-image: url('assets/hero_banner_1772103751701.png');
+    /* Replace with actual matched image name in JS or here if exact */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--secondary);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(15, 82, 186, 0.8), rgba(10, 58, 130, 0.9));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: -40px auto 40px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cards */
+.card {
+    background: var(--secondary);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.main-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Eligibility Checker */
+.eligibility-checker h2 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e74c3c;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.eligibility-alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+}
+
+.eligibility-alert.eligible {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.eligibility-alert.eligible::before {
+    content: '✅';
+    font-size: 1.2rem;
+}
+
+.eligibility-alert.not-eligible {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.eligibility-alert.not-eligible::before {
+    content: '⚠️';
+    font-size: 1.2rem;
+}
+
+/* Dashboard */
+.dashboard h2 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.primary-btn {
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Job Feed */
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.feed-header h2 {
+    color: var(--text-main);
+    font-size: 1.5rem;
+}
+
+.badge {
+    background-color: var(--primary-light);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    background: white;
+    border-radius: var(--border-radius);
+    color: var(--text-muted);
+}
+
+/* Job Card */
+.job-card {
+    background: var(--secondary);
+    border-radius: var(--border-radius);
+    padding: 22px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-light);
+}
+
+.job-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #f0f0f0;
+}
+
+.job-title-area {
+    flex: 1;
+}
+
+.job-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+}
+
+.company-name {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.category-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 4px;
+    background: rgba(15, 82, 186, 0.1);
+}
+
+.job-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.detail-icon {
+    color: var(--primary-light);
+    font-weight: bold;
+}
+
+.salary {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.whatsapp-btn {
+    background-color: var(--accent);
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.whatsapp-btn:hover {
+    background-color: #1EBE5D;
+    transform: scale(1.02);
+}
+
+/* Tooltip Customization (Fallback to native title attribute if needed, but styling generic ones) */
+/* Custom tooltip could be added here if needed */
+
+/* Defense Jobs Styling */
+.defense-header {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    border-top: 4px solid #e74c3c;
+    /* Accent color for defense */
+}
+
+.defense-header h2 {
+    color: white;
+}
+
+.defense-badge {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.defense-card {
+    border: 2px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.defense-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.defense-card.paf::before {
+    background-color: #60a5fa;
+}
+
+/* Light Blue */
+.defense-card.army::before {
+    background-color: #22c55e;
+}
+
+/* Green */
+.defense-card.navy::before {
+    background-color: #1e3a8a;
+}
+
+/* Dark Blue */
+
+.defense-card:hover {
+    border-color: #94a3b8;
+}
+
+.branch-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.branch-badge.paf {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+}
+
+.branch-badge.army {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.branch-badge.navy {
+    background: linear-gradient(135deg, #1e3a8a, #172554);
+}

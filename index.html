@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Job Matching Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero" title="جاب پورٹل میں خوش آمدید">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Find Your Dream Job in Pakistan</h1>
+            <p>Match your education with the perfect opportunity instantly.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- User Dashboard -->
+        <section class="dashboard card" title="اپنی تفصیلات درج کریں">
+            <h2>User Dashboard</h2>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" placeholder="Enter your name" required
+                        title="اپنا پورا نام درج کریں">
+                </div>
+                <div class="form-group">
+                    <label for="userEducation">Highest Education</label>
+                    <select id="userEducation" required title="اپنی تعلیم منتخب کریں">
+                        <option value="" disabled selected>Select Education...</option>
+                        <option value="Matric">Matric</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Bachelors">Bachelors</option>
+                        <option value="Masters">Masters</option>
+                    </select>
+                </div>
+                <div class="form-group" id="streamGroup" style="display: none;">
+                    <label for="userStream">Study Stream / Major</label>
+                    <select id="userStream" title="اپنا شعبہ منتخب کریں">
+                        <option value="" disabled selected>Select Stream...</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary-btn" title="نوکریاں تلاش کریں">Find Matches & Check
+                    Eligibility</button>
+            </form>
+        </section>
+
+        <div class="main-content-area">
+            <!-- Eligibility Checker -->
+            <section class="eligibility-checker card" id="eligibility-checker" style="display: none;">
+                <h2>Armed Forces Eligibility</h2>
+                <div id="eligibility-results">
+                    <!-- Results injected here -->
+                </div>
+            </section>
+
+            <!-- Defense Job Feed -->
+            <section class="job-feed-section defense-feed" id="defense-feed-section" style="display: none;">
+                <div class="feed-header defense-header">
+                    <h2>Pakistan Armed Forces Jobs</h2>
+                    <span id="defense-job-count" class="badge defense-badge">0 Jobs</span>
+                </div>
+                <div class="job-grid" id="defense-job-grid">
+                    <!-- Defense Job Cards here -->
+                </div>
+            </section>
+
+            <!-- Job Feed -->
+            <section class="job-feed-section civilian-feed">
+                <div class="feed-header">
+                    <h2>Recommended Civilian Jobs</h2>
+                    <span id="job-count" class="badge">0 Jobs</span>
+                </div>
+                <div class="job-grid" id="job-grid">
+                    <!-- Job Cards will be injected here by JS -->
+                    <div class="empty-state">
+                        <p>Please enter your details to find matching jobs and eligibility.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
